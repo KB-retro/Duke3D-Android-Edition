@@ -1041,15 +1041,18 @@ static void DukeSceneLights(TArray<HWSceneLight>& out, double interpfrac)
 
 	// Destellos (explosiones, chispas): su luz se apaga en su tiempo, aunque el sprite siga en el
 	// juego un rato más (antes las paredes quedaban iluminadas hasta un segundo de más).
-	static TMap<DDukeActor*, double> born;
+	// (nacimiento, última vez visto): si un actor nuevo reutiliza la memoria de uno borrado, no
+	// se hereda su edad (antes algunas explosiones salían sin luz).
+	struct Born { double born, seen; };
+	static TMap<DDukeActor*, Born> born;
 	static double lastPurge = 0;
 	double now = ((double)PlayClock + 4. * interpfrac) / 120.;
 	if (now < lastPurge || now - lastPurge > 5)
 	{
 		TArray<DDukeActor*> old;
-		TMap<DDukeActor*, double>::Iterator bit(born);
-		TMap<DDukeActor*, double>::Pair* pair;
-		while (bit.NextPair(pair)) if (now < pair->Value || now - pair->Value > 5) old.Push(pair->Key);
+		TMap<DDukeActor*, Born>::Iterator bit(born);
+		TMap<DDukeActor*, Born>::Pair* pair;
+		while (bit.NextPair(pair)) if (now < pair->Value.seen || now - pair->Value.seen > 1) old.Push(pair->Key);
 		for (auto a : old) born.Remove(a);
 		lastPurge = now;
 	}
@@ -1070,9 +1073,10 @@ static void DukeSceneLights(TArray<HWSceneLight>& out, double interpfrac)
 			double life = strstr(cn, "Explosion") ? 0.45 : strstr(cn, "ShotSpark") ? 0.15 : 0;
 			if (life > 0)
 			{
-				double* b = born.CheckKey(act);
-				if (!b) { born.Insert(act, now); b = born.CheckKey(act); }
-				double age = now - *b;
+				Born* b = born.CheckKey(act);
+				if (!b || now < b->seen || now - b->seen > 0.1) { born.Insert(act, { now, now }); b = born.CheckKey(act); }
+				b->seen = now;
+				double age = now - b->born;
 				if (age >= life) continue;
 				double f = 1. - age / life;
 				bright = (float)(f * f);	// fuerte al principio y se apaga rápido
@@ -1579,7 +1583,7 @@ sub("source/games/duke/src/animatesprites.cpp",
 		lastPurge = now;
 	}
 	Life* L = lifes.CheckKey(h);
-	if (!L || now < L->t || now - L->t > 0.5)
+	if (!L || now < L->t || now - L->t > 0.25)	// (corto: un actor nuevo puede reutilizar la memoria de otro)
 	{
 		lifes.Insert(h, { h->spr.pos.X, h->spr.pos.Y, 0, 0, now, -10, h->spr.extra });
 		return;

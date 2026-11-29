@@ -1303,6 +1303,7 @@ public class LauncherActivity extends Activity {
     private void setBaseDir(File dir) {
         getPreferences(MODE_PRIVATE).edit()
                 .putString("carpeta", dir != null ? dir.getAbsolutePath() : null).apply();
+        classicGames = null;	// la lista de la Classic, de la carpeta nueva
         refresh();
     }
 
