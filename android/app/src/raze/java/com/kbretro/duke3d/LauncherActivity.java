@@ -345,9 +345,12 @@ public class LauncherActivity extends Activity {
         if (classicGames == null) classicGames = com.kbretro.duke3d.classic.ClassicApi.games(this, gameDir);
         // Con una campaña activada solo se juega al juego base (es sobre el que corre).
         boolean campaign = com.kbretro.duke3d.classic.ClassicApi.activeCampaign(this, gameDir) != null;
+        File camp = campaign ? com.kbretro.duke3d.classic.ClassicApi.activeCampaign(this, gameDir) : null;
         for (com.kbretro.duke3d.classic.ClassicApi.Game g : classicGames) {
             if (campaign && g != classicGames.get(0)) continue;
-            root.addGame(g.label, coverFor(g.title), () -> launchClassic(gameDir, g));
+            // Con una campaña, su portada (si la tiene) en el juego base sobre el que corre.
+            Bitmap cover = camp != null ? campaignCover(camp) : null;
+            root.addGame(g.label, cover != null ? cover : coverFor(g.title), () -> launchClassic(gameDir, g));
         }
         // Penthouse Paradise también en la Classic (como en la HD; no con una campaña activada).
         File pent = campaign ? null : findPenthouse(gameDir);
@@ -426,6 +429,7 @@ public class LauncherActivity extends Activity {
                     () -> com.kbretro.duke3d.classic.ClassicApi.toggleMod(this, gameDir, name, campaigns));
             DukeMenuView.Entry e = p.entries.get(p.entries.size() - 1);
             e.active = () -> com.kbretro.duke3d.classic.ClassicApi.enabledMods(this).contains(name);
+            if (campaigns) e.cover = campaignCover(f);
         }
         p.add(I18n.t("back"), null, () -> menuView.pop());
         File base = com.kbretro.duke3d.classic.ClassicApi.findChild(gameDir, "mods");
@@ -435,6 +439,14 @@ public class LauncherActivity extends Activity {
                 : (p.selected < mods.size() ? mods.get(p.selected).getName() + " - " : "")
                 + I18n.t(campaigns ? "mods_campaign_alone" : "mods_note");
         return p;
+    }
+
+    /** Portada propia de algunas campañas (por el nombre de su carpeta o archivo), o null. */
+    private Bitmap campaignCover(File mod) {
+        String n = mod.getName().toLowerCase(java.util.Locale.ROOT);
+        if (n.contains("meltdown")) return box(R.drawable.caja_totalmeltdown);
+        if (n.contains("64")) return box(R.drawable.caja_duke64);
+        return null;
     }
 
     private void launchClassic(File gameDir, com.kbretro.duke3d.classic.ClassicApi.Game game) {
