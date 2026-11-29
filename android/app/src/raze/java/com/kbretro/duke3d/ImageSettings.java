@@ -61,7 +61,25 @@ final class ImageSettings {
         return c.getSharedPreferences("ajustes", Context.MODE_MULTI_PROCESS);
     }
 
+    /** ¿Está activado el pack de texturas HD? Con él, la paleta original no se puede activar
+     *  (sus vallas y rejas salían con placas negras detrás). */
+    static boolean hdTexturesOn(Context c) {
+        for (String n : GameData.enabledMods(c)) {
+            String low = n.toLowerCase(java.util.Locale.ROOT);
+            if (low.contains("xxx") || low.contains("audio") || low.contains("sonido") || low.contains("music")
+                    || low.contains("voice") || low.contains("voces")) continue;
+            if (low.contains("hrp") || low.contains("textura") || low.matches("(?s).*(^|[^a-z])hd([^a-z]|$).*"))
+                return true;
+        }
+        return false;
+    }
+
+    private static boolean locked(Context c, Opt o) {
+        return "img_paleta".equals(o.pref) && hdTexturesOn(c);
+    }
+
     private static int index(Context c, Opt o) {
+        if (locked(c, o)) return 0;
         int i = prefs(c).getInt(o.pref, o.def);
         return i >= 0 && i < o.labels.length ? i : o.def;
     }
@@ -80,12 +98,14 @@ final class ImageSettings {
      */
     static void addTo(Context c, DukeMenuView.Page p, java.util.function.Consumer<String> apply, Runnable onReset) {
         for (Opt o : OPTS) {
-            p.addValue(I18n.t(o.label), () -> I18n.t(o.labels[index(c, o)]), () -> {
+            p.addValue(I18n.t(o.label), () -> I18n.t(o.labels[index(c, o)]) + (locked(c, o) ? " (HD)" : ""), () -> {
+                if (locked(c, o)) return;
                 int next = (index(c, o) + 1) % o.labels.length;
                 prefs(c).edit().putInt(o.pref, next).apply();
                 apply.accept(o.commands[next]);
             });
             p.entries.get(p.entries.size() - 1).step = d -> {
+                if (locked(c, o)) return;
                 int cur = index(c, o);
                 int next = Math.max(0, Math.min(o.labels.length - 1, cur + d));
                 if (next == cur) return;
