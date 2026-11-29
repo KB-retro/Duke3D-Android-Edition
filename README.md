@@ -1,134 +1,182 @@
-# Duke Nukem 3D Android Edition
+# Duke Legacy: Duke Nukem para Android
 
-![Duke Nukem 3D Megaton Edition para Android - Edición especial](docs/portada.jpg)
+![Duke Legacy - Duke Nukem para Android](docs/portada.jpg)
 
-Duke Nukem 3D para Android con los archivos de tu copia de **Duke Nukem 3D: Megaton Edition**
-(Steam), incluidas las expansiones *Duke It Out in D.C.*, *Nuclear Winter* y *Caribbean: Life's
-a Beach*. Un solo APK, **Duke Legacy** (`Duke-Legacy-1.0.0.apk`, y cada compilación sube un número: 1.0.1… 1.0.9 → 1.1.0), con dos versiones de Duke
-Nukem 3D que se eligen en el lanzador (**HD / CLASSIC**, con Start o tocando el selector):
+**El legado de Duke en un solo APK.** Duke Nukem 3D en dos versiones (**HD** y **Classic**), sus
+tres expansiones, *Penthouse Paradise*, los Duke Nukem de MS-DOS y los dos de PlayStation, todo
+desde un mismo lanzador con los gráficos y la música del juego.
+
+- APK: `Duke-Legacy-X.Y.Z.apk`. La primera fue la 1.0.0 y cada compilación sube un número
+  (1.0.1 … 1.0.9 → 1.1.0 … 1.9.9 → 2.0.0). La versión sale arriba a la derecha en **Opciones**.
+- Castellano e inglés (lanzador y juegos), con mando o con controles táctiles.
+- **No incluye ningún archivo de los juegos**: tienes que copiarlos desde tus copias originales.
+
+Desarrollo: **@cerebrosolido**
+
+---
+
+## Qué juegos lleva
+
+El lanzador tiene tres secciones. Se cambia de una a otra con **Y** en el mando o tocando las
+flechas de los lados.
+
+| Sección | Juegos | Motor |
+|---|---|---|
+| **Duke Nukem 3D** | Duke Nukem 3D (Atomic), *Duke It Out in D.C.*, *Nuclear Winter*, *Caribbean: Life's a Beach* y *Penthouse Paradise*. En dos versiones: **HD** y **Classic** | Raze (HD) / EDuke32 (Classic) |
+| **Classic** | *Duke Nukem* (1991, sus tres episodios) y *Duke Nukem II* (1993), de MS-DOS | DOSBox Pure |
+| **Legacy** | *Duke Nukem: Time to Kill* (1998) y *Duke Nukem: Land of the Babes* (2000), de PlayStation | SwanStation |
+
+### Duke Nukem 3D: HD o CLASSIC
+
+Arriba, en la sección Duke Nukem 3D, el selector **HD / CLASSIC** (se cambia con **Start** o
+tocándolo). En modo Classic sale «CLASSIC» en amarillo sobre las portadas. Cada versión tiene sus
+propios ajustes, mods y logros.
 
 | | **HD** | **Classic** |
 |---|---|---|
 | Motor | [Raze](https://github.com/ZDoom/Raze), OpenGL ES | [EDuke32](https://www.eduke32.com), dibujo por software |
-| Aspecto | Pack HD (HRP) con modelos 3D, luces dinámicas y sombras | El original, con filtros de imagen |
-| Campañas y mods de EDuke32 | Solo mods de gráficos y sonido | Sí (Alien Armageddon, DNF 2013, Duke 64...) |
-| Ajustes | Los suyos | Los suyos (independientes) |
+| Aspecto | Pack de texturas HD, modelos 3D, luces dinámicas y sombras | El original de 1996, con filtros de imagen (CRT, nitidez...) |
+| Mods | Gráficos y sonido (pack HD, XXX...) | Campañas completas y mods de gráficos y sonido propios |
+| Penthouse Paradise | Sí | Sí (en castellano) |
 
-Los APK **no incluyen ningún archivo del juego**: hay que copiarlos de tu copia de Steam.
+**HD (Raze)**
+- **Pack de texturas HD** y **modelos 3D** de enemigos y objetos, con animaciones suavizadas
+  (fundido entre posturas, giro, ladeo y respiración). Los modelos vienen apagados de serie
+  (**Gráficos → Modelos 3D**).
+- Animaciones de los enemigos más vivas también sin modelos: pasos, respiración y encogerse al
+  recibir un disparo.
+- **Luces dinámicas**: el fogonazo del arma, explosiones, cohetes, fuego, láseres y los rayos del
+  congelador y del reductor; las lámparas del mapa también iluminan. Sin el destello que aclaraba
+  todo el nivel de golpe en el original.
+- **Sombras** de enemigos, objetos y cadáveres.
+- **Emulación de paleta** (colores de 8 bits del original). No se puede activar con el pack de
+  texturas HD puesto: sale como «No (HD)».
+- Rendimiento ajustado para gráficas Mali (RG477M y similares) en el mismo APK.
 
-## Cómo jugar
+**Classic (EDuke32)**
+- El motor original por software, con filtros: escalado, FXAA, nitidez, resplandor, color y
+  efecto CRT / LCD.
+- **Campañas** completas de EDuke32 (Total Meltdown, Duke 64, Duke Nukem Forever, Alien
+  Armageddon...), algunas con portada propia. Mientras hay una activada se ocultan las expansiones.
+- Mods de gráficos y sonido propios (audio HD, vóxeles...). El pack HD y el XXX no salen en la
+  Classic, porque el dibujo por software no los usa.
 
-1. Instala el APK.
-2. En Steam: clic derecho en *Duke Nukem 3D: Megaton Edition* → *Administrar* → *Ver archivos
-   locales*. Copia la carpeta **`gameroot`** al móvil o consola, dentro de una carpeta
-   **`Duke3D`** en la raíz de la memoria:
+### Classic: Duke Nukem y Duke Nukem II (MS-DOS)
 
-   ```
-   /storage/emulated/0/Duke3D/gameroot/DUKE3D.GRP
-   /storage/emulated/0/Duke3D/gameroot/addons/dc/…
-   /storage/emulated/0/Duke3D/gameroot/addons/nw/…
-   /storage/emulated/0/Duke3D/gameroot/addons/vacation/…
-   ```
+Con DOSBox Pure: filtros de imagen (escalado, nitidez, resplandor, color y CRT), controles
+táctiles y contador de FPS.
 
-   También vale copiar solo el contenido de `gameroot` directamente en `Duke3D`. ¿Prefieres
-   otra carpeta? Con **Elegir carpeta** la app lee los archivos de la carpeta que quieras (también
-   en la tarjeta SD).
-3. Abre la app, da el permiso de archivos y elige el juego o la expansión.
+### Legacy: Time to Kill y Land of the Babes (PlayStation)
 
-La configuración y las partidas guardadas se quedan en la carpeta del juego. Si el juego se
-cierra, al volver al menú la app enseña las últimas líneas del registro y lo guarda entero en
-`registro.txt`, dentro de la carpeta `Duke3D` (también se crea con **Opciones → Generar registro**).
+Con SwanStation: la pantalla va a la frecuencia del juego (50 Hz los discos PAL, 60 Hz los NTSC),
+resolución interna de 1x a 6x, PGXP (sin temblor de polígonos), formato 4:3 o panorámico, filtros
+de imagen y contador de FPS. La BIOS es opcional: sin ella arranca con OpenBIOS.
+
+---
+
+## Dónde va cada cosa
+
+Todo va dentro de una carpeta **`Duke3D`** en la raíz de la memoria del móvil o consola. Con
+**Opciones → Carpeta** puedes elegir otra (también en la tarjeta SD).
+
+```
+Duke3D/
+├── gameroot/                          ← Duke Nukem 3D: Megaton Edition (Steam)
+│   ├── DUKE3D.GRP
+│   ├── addons/
+│   │   ├── dc/                        ← Duke It Out in D.C.
+│   │   ├── nw/                        ← Nuclear Winter
+│   │   └── vacation/                  ← Caribbean: Life's a Beach
+│   └── mods/
+│       ├── Graficos y sonido/         ← mods de la HD (pack HD, XXX...)
+│       ├── Campanas Classic/          ← campañas de la Classic
+│       └── Graficos y sonido Classic/ ← mods de gráficos y sonido de la Classic
+├── extras/
+│   ├── penthouse/                     ← Penthouse Paradise (su zip descomprimido tal cual)
+│   ├── duke1/                         ← Duke Nukem (DN1.EXE, DN2.EXE, DN3.EXE)
+│   ├── duke2/                         ← Duke Nukem II (NUKEM2.EXE)
+│   ├── timetokill/                    ← Time to Kill (.cue, .chd, .pbp, .iso o .m3u)
+│   ├── landofthebabes/                ← Land of the Babes (igual)
+│   └── bios/                          ← BIOS de PlayStation (opcional)
+└── registro.txt                       ← registro de errores (si hace falta)
+```
+
+- **Duke Nukem 3D**: en Steam, clic derecho en *Duke Nukem 3D: Megaton Edition* → *Administrar* →
+  *Ver archivos locales* y copia la carpeta **`gameroot`** entera. También vale copiar solo su
+  contenido directamente en `Duke3D`. Las expansiones salen solas si están en `addons`.
+- **Mods**: en carpeta o en `.zip`, `.pk3` o `.grp`. Las carpetas de `mods` se crean solas la
+  primera vez. Los mods de la HD y los de la Classic van separados y no se mezclan.
+  - El pack HD y el XXX se activan solos la primera vez que aparecen (si llevan «hrp», «hd» o
+    «xxx» en el nombre).
+  - Las campañas van de una en una: al activar una se apagan los demás mods.
+- **Partidas guardadas y configuración**: se quedan en la carpeta del juego.
+- **Registro**: si un juego se cierra, al volver el lanzador enseña las últimas líneas y lo guarda
+  entero en `Duke3D/registro.txt` (también con **Opciones → Generar registro**).
+
+---
 
 ## El lanzador
 
-Un menú con los gráficos del propio juego y con música:
-
-- **Duke Nukem 3D**: el juego, las tres expansiones y *Penthouse Paradise* (el DLC gratuito de
-  1997, si está en `Duke3D/extras`). En **Extras**: guía, reproductor de la música del juego y
-  logros.
-- **Duke Nukem** (los tres episodios) y **Duke Nukem II**, de MS-DOS, con DOSBox Pure. Van en
-  `Duke3D/extras/duke1` y `Duke3D/extras/duke2`, en la sección **Classic** del lanzador.
-- Solo en Duke Legacy, sección **Legacy**: *Duke Nukem: Time to Kill* y *Land of the Babes*, de
-  PlayStation, con SwanStation. Los discos van en `Duke3D/extras/timetokill` y
-  `Duke3D/extras/landofthebabes`; la BIOS es opcional (junto al disco o en `extras/bios`).
-
-En Duke Legacy las secciones (Duke Nukem 3D, Classic y Legacy) se cambian con el botón Y o
-tocando el pie del menú.
-
-## Duke Legacy (HD)
-
-- **Pack HD (HRP)**: texturas en alta resolución y **modelos 3D** animados de enemigos y objetos,
-  con fundido entre posturas, giro suave, ladeo y respiración (vienen apagados de serie: se
-  activan en **Gráficos → Modelos 3D**). Las expansiones que redibujan gráficos (el Caribe)
-  conservan los suyos.
-- **Luces dinámicas**: explosiones, cohetes, fuego, rayos del congelador y del reductor, láseres y
-  el fogonazo de tu arma iluminan paredes, suelos, enemigos y modelos.
-- **Mods** (`Duke3D/mods/Graficos y sonido`, solo de la HD): cada mod tiene su interruptor en **Opciones** del
-  lanzador y en el menú rápido. El pack HD y el XXX vienen activados de serie (los que lleven
-  «hrp», «hd» o «xxx» en el nombre).
-- **Menú rápido** (Atrás, solo en plena partida):
+- **Opciones** (en cada sección, con las suyas): gráficos, imagen, sonido, controles, idioma,
+  carpeta, mods y **Restablecer ajustes** de esa sección. En el modo Classic, los mods van donde la
+  HD tiene Extras.
+- **Extras**: guía de uso, reproductor de la música del juego y logros.
+- **Menú rápido** en plena partida (botón Atrás):
   - **Trucos**: modo dios, atravesar paredes, armas, munición, llaves, vida, armadura...
-  - **Ajustes → Gráficos**: resolución, perfil (Rendimiento / Equilibrado / Calidad), filtrado,
-    anisotrópico, texturas suavizadas, modelos 3D, texturas HD, vóxeles, sombras, luces
-    dinámicas, campo de visión (70°-120°, 90° de serie) y límite de FPS.
-  - **Ajustes → Imagen**: tamaño de pantalla y estilo del HUD, escala del HUD, retícula (sí/no,
-    tipo y tamaño), emulación de paleta, contador de FPS y **Restablecer imagen**.
-  - **Ajustes → Controles**: controles táctiles, sensibilidad, **giroscopio** (apuntar moviendo
-    el móvil, con inversión horizontal y vertical), vibración y configurar mando.
-  - **Ajustes → Mods**: activar y desactivar mods y **Reiniciar con los mods**.
-  - Volver al lanzador y Salir (también están en el menú del juego).
+  - **Gráficos**: resolución, perfil (Rendimiento / Equilibrado / Calidad), filtrado,
+    anisotrópico, modelos 3D, vóxeles, sombras, luces dinámicas y límite de FPS.
+  - **Imagen**: campo de visión, tamaño de pantalla y HUD, retícula, emulación de paleta y
+    contador de FPS.
+  - **Controles**: táctiles, sensibilidad, giroscopio, vibración y configurar mando.
+  - **Mods**: activarlos y desactivarlos, y reiniciar con los mods.
+  - Volver al lanzador y salir.
 - En los ajustes, izquierda y derecha bajan y suben cada valor.
 
-## Classic
+### Ajustes de serie
 
-- Dentro de Duke Legacy: en la sección Duke Nukem 3D, **Start** (o tocar el selector de arriba)
-  cambia entre **HD** y **CLASSIC**. Sus ajustes, mods y campañas son independientes de la HD.
-- El motor EDuke32 original, con filtros de imagen: escalado, FXAA, nitidez, resplandor, color
-  y efecto CRT / LCD.
-- **Mods propios**, distintos de los de la HD: campañas completas en `Duke3D/mods/Campanas Classic`
-  y mods de gráficos y sonido (audio HD, vóxeles...) en `Duke3D/mods/Graficos y sonido Classic`,
-  en carpeta, `.zip`, `.pk3` o `.grp`. Los de `Graficos y sonido` son solo de la HD. El pack HD y
-  el XXX no salen en la Classic (el dibujo por software no los usa).
-- El mismo menú rápido: trucos, gráficos, controles, vibración, volver al lanzador y salir.
+- **HD**: anisotrópico 8x, modelos 3D apagados, HUD completo, música al 70 %.
+- **Classic**: 120 FPS, efecto CRT y nitidez media.
 
 ## Controles
 
-- **Táctiles**: joystick para moverse, arrastrar para mirar y botones de acción. En modo
-  automático se ocultan al usar el mando y vuelven al tocar la pantalla.
 - **Mando**: R2 disparar, L2 patada, A saltar, B agacharse, X usar, Y usar objeto, L1/R1 arma
-  anterior y siguiente, cruceta para el inventario, Select el mapa y Start el menú del juego.
-  Cada botón se puede cambiar en **Configurar mando**, con la sensibilidad de cada stick.
-- **Vibración** al recibir daño, disparar y con los terremotos (también en el mando, si vibra).
-- **Logros** propios de cada juego y expansión.
+  anterior y siguiente, L3 correr, R3 centrar la vista, cruceta para el inventario, Select el mapa
+  y Start el menú del juego. Cada botón se cambia en **Configurar mando**, con la sensibilidad de
+  cada stick.
+- **Táctiles**: joystick para moverse, arrastrar para mirar y botones de acción. En automático se
+  ocultan al usar el mando y vuelven al tocar la pantalla.
+- **Giroscopio** para apuntar moviendo el móvil (HD).
+- **Vibración** al recibir daño, al disparar y con los terremotos (también en el mando).
 
-## Castellano
-
-En **Opciones → Idioma** se elige castellano o inglés para el lanzador y el juego. En la Classic
-la traducción (`android/app/src/main/assets/traduccion_es.txt`) se aplica por encima de tus
-archivos al arrancar, con las letras con tilde hechas a partir de las del juego; Duke Legacy usa
-la traducción de Raze.
+---
 
 ## Compilar
 
-Con GitHub Actions (**Actions → Run workflow → Raze**); el APK sale como artefacto del run.
-Raze, DOSBox Pure y SwanStation se descargan y se parchean al compilar (los cambios a Raze están
-en `raze/parchear.py`); EDuke32 (la Classic) se compila desde `eduke32/`.
+Con GitHub Actions: **Actions → Raze → Run workflow**. El APK sale como artefacto del run
+(`Duke-Legacy-X.Y.Z`).
 
-Para que cada APK se instale encima del anterior, añade estos secretos del repositorio (si no,
-se firma con una clave de depuración distinta en cada compilación):
+- Raze, DOSBox Pure y SwanStation se descargan y se parchean al compilar. Los cambios a Raze
+  están en `raze/parchear.py`.
+- EDuke32 (la Classic) se compila desde `eduke32/` como `libeduke32.so`, dentro del mismo APK.
+
+Para que cada APK se instale encima del anterior, añade estos secretos al repositorio. Si no, cada
+compilación se firma con una clave de depuración distinta.
 
 - `SIGNING_KEYSTORE_BASE64`: el `.p12` en base64.
 - `SIGNING_STORE_PASSWORD`: su contraseña.
-- Opcionales: `SIGNING_KEY_ALIAS` (si no, se usa el primer alias de la clave) y
-  `SIGNING_KEY_PASSWORD` (si no, la misma que la del almacén).
+- Opcionales: `SIGNING_KEY_ALIAS` (si no, se usa el primer alias) y `SIGNING_KEY_PASSWORD` (si no,
+  la misma que la del almacén).
 
-## Estructura
+### Estructura del repositorio
 
-- `eduke32/`: código de EDuke32 con los cambios para Android (ver `eduke32/PARCHES.md`).
-- `raze/`: cambios a Raze (`parchear.py`), su puente con la app (`android/android_raze.cpp`) y
-  los de ZMusic.
-- `android/`: proyecto Android: el lanzador en Java (`src/eduke32` la Classic, `src/raze` Duke
-  Legacy), SDL2 y la compilación con CMake.
+- `android/`: el proyecto Android.
+  - `src/raze/java`: el lanzador.
+  - `src/raze/java/.../classic`: la parte de la Classic.
+  - `src/main/cpp`: los puentes con Raze, EDuke32, DOSBox Pure y SwanStation, los filtros de
+    imagen y la compilación con CMake.
+- `raze/`: parches a Raze (`parchear.py`), su puente con la app (`android/android_raze.cpp`) y
+  ZMusic.
+- `eduke32/`: EDuke32 con los cambios para Android (ver `eduke32/PARCHES.md`).
 
 ## Licencias y aviso legal
 
@@ -136,5 +184,5 @@ se firma con una clave de depuración distinta en cada compilación):
   La licencia BUILD no permite uso comercial: este proyecto es gratuito.
 - Raze: GPL v3 (con partes bajo la licencia BUILD).
 - DOSBox Pure: GPL v2. SwanStation: GPL v3. SDL2: licencia zlib.
-- Duke Nukem 3D, sus expansiones y el resto de juegos son de sus respectivos dueños. Este
-  proyecto no está afiliado a ellos ni distribuye ningún archivo de los juegos ni de los mods.
+- Duke Nukem y el resto de juegos son de sus respectivos dueños. Este proyecto no está afiliado a
+  ellos ni distribuye ningún archivo de los juegos ni de los mods.
