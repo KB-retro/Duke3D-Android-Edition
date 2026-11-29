@@ -1632,3 +1632,14 @@ sub("source/games/duke/src/animatesprites_d.cpp",
 sub("source/core/menu/razemenu.cpp",
     "\t\tif (!(g_gameType & GAMEFLAG_SHAREWARE))\n\t\t{\n\t\t\ty += ld->mLinespacing / 3;",
     "\t\tif (false && !(g_gameType & GAMEFLAG_SHAREWARE))\n\t\t{\n\t\t\ty += ld->mLinespacing / 3;")
+
+# 50. Con la emulación de paleta, las vallas y rejas con textura del pack HD salían con placas
+#     negras: al tener sustituta translúcida se dibujaban sin prueba de transparencia, pero con la
+#     paleta se usa la textura original, cuyos huecos (índice 0) salían en negro. Como ya hacen los
+#     sprites: con la paleta, prueba de transparencia normal.
+sub("source/core/rendering/scene/hw_walls.cpp",
+    "\tif (texture && !checkTranslucentReplacement(texture->GetID(), palette)) state.AlphaFunc(Alpha_GEqual, texture->alphaThreshold);",
+    "\tif (texture && (hw_int_useindexedcolortextures || !checkTranslucentReplacement(texture->GetID(), palette))) state.AlphaFunc(Alpha_GEqual, texture->alphaThreshold);")
+sub("source/core/rendering/scene/hw_flats.cpp",
+    "\t\tif (texture && !checkTranslucentReplacement(texture->GetID(), palette)) state.AlphaFunc(Alpha_GEqual, texture->alphaThreshold);",
+    "\t\tif (texture && (hw_int_useindexedcolortextures || !checkTranslucentReplacement(texture->GetID(), palette))) state.AlphaFunc(Alpha_GEqual, texture->alphaThreshold);")
