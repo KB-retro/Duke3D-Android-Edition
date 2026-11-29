@@ -445,6 +445,7 @@ public class LauncherActivity extends Activity {
     private Bitmap campaignCover(File mod) {
         String n = mod.getName().toLowerCase(java.util.Locale.ROOT);
         if (n.contains("meltdown")) return box(R.drawable.caja_totalmeltdown);
+        if (n.contains("forever") || n.contains("dnf")) return box(R.drawable.caja_dnf);
         if (n.contains("64")) return box(R.drawable.caja_duke64);
         return null;
     }
