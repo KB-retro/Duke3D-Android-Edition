@@ -397,6 +397,7 @@ public class LauncherActivity extends Activity {
         p.onLeave = () -> logStatus = null;
         p.footer = () -> logStatus != null ? logStatus : "Classic - EDuke32";
         p.corner = versionLabel();
+        p.cornerLeft = "Dev: @cerebrosolido";
         return p;
     }
 
@@ -615,6 +616,7 @@ public class LauncherActivity extends Activity {
         addResetEntry(p, "dos_", null);
         addLogEntry(p);
         p.corner = versionLabel();
+        p.cornerLeft = "Dev: @cerebrosolido";
         p.add(I18n.t("back"), null, () -> menuView.pop());
         p.onLeave = () -> logStatus = null;
         p.footer = () -> logStatus != null ? logStatus : "";
@@ -672,6 +674,7 @@ public class LauncherActivity extends Activity {
         addResetEntry(p, "psx_", null);
         addLogEntry(p);
         p.corner = versionLabel();
+        p.cornerLeft = "Dev: @cerebrosolido";
         p.add(I18n.t("back"), null, () -> menuView.pop());
         p.onLeave = () -> logStatus = null;
         p.footer = () -> logStatus != null ? logStatus : "";
@@ -1204,6 +1207,7 @@ public class LauncherActivity extends Activity {
         addResetEntry(p, "duke", gameDir);
         p.add(I18n.t("folder"), null, this::pickFolder);
         p.corner = versionLabel();
+        p.cornerLeft = "Dev: @cerebrosolido";
         p.add(I18n.t("make_log"), null, () -> {
             logStatus = I18n.t("making_log");
             new Thread(() -> {

@@ -87,6 +87,8 @@ final class DukeMenuView extends View {
         Runnable onModeSwitch;
         /** Texto pequeño arriba a la derecha, en el gris de las descripciones (la versión en Opciones). */
         String corner;
+        /** Texto arriba a la izquierda (el autor, en Opciones). */
+        String cornerLeft;
 
         Page add(String label, Bitmap icon, Runnable action) {
             entries.add(new Entry(label, icon, action, null));
@@ -596,6 +598,8 @@ final class DukeMenuView extends View {
             float right = -ax / sx + w / sx - 4;
             drawSmall(c, p.corner, right - wsum * scale, 6, scale, false);
         }
+        if (p.cornerLeft != null && !overlay)
+            drawSmall(c, p.cornerLeft, -ax / sx + 4, 6, 0.5f, false);
         // Versión de la app, pequeña, con las letras del juego, arriba a la derecha (lanzador).
         if (versionText != null && !overlay) {
             // Con las letras grandes del juego (el mismo rojo que el resto de textos), en pequeño.
